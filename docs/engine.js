@@ -115,6 +115,33 @@ const Lab = (() => {
     const next = sets.filter(s => s.value > top).sort((a,b) => a.cost - b.cost)[0];
     return {top,best,feasible:fits.length,checked:sets.length,next:next ? next.cost : null};
   }
-  return {readJSON,verdict,sample,solve};
+  // This is a decision aid for one already-submitted action. It never issues a retry.
+  const resumeOptions = [
+    ["old","none","active","matched","failed","conflict"],
+    ["separate","changed","unclear"],
+    ["normal","repeat","over","cap"]
+  ];
+  function resume(row) {
+    check(Array.isArray(row) && row.length === 3);
+    resumeOptions.forEach((xs,i)=>check(xs.includes(row[i])));
+    const [receipt, impact, limit] = row;
+    const job = {old:"STATUS",none:"STATUS",active:"WAIT",matched:"KEEP",failed:"REVIEW",conflict:"BLOCK"}[receipt];
+    const prior = {separate:"keep",changed:"recheck",unclear:"map"}[impact];
+    const route = {normal:"owner",repeat:"review",over:"replan",cap:"stop"}[limit];
+    return {job, prior, route};
+  }
+
+  function trial(skillText, prompt, warning, language) {
+    check([skillText,prompt,warning,language].every(x=>typeof x==="string"));
+    // Leave the worked example out of both trials. The raw Markdown stays intact.
+    let instructions = "";
+    if (skillText) {
+      const body = skillText.split("\n---\n")[1];
+      check(body && body.includes("\n## Example\n"));
+      instructions = body.split("\n## Example\n")[0].trim()+"\n\n";
+    }
+    return warning+"\n\n"+instructions+language+"\n\n> "+prompt.replaceAll("\n","\n> ");
+  }
+  return {readJSON,verdict,sample,solve,resumeOptions,resume,trial};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Lab;

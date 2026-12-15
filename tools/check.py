@@ -77,7 +77,7 @@ def check():
              all(isinstance(part, str) and part.strip() for part in row) for row in records),
              "case format")
     common = {"name", "version", "description", "author", "repository", "license"}
-    extras = {"claude": {"icon"}, "codex": {"skills"},
+    extras = {"claude": {"icon"}, "codex": {"skills", "interface"},
               "antigravity": {"displayName", "logo", "suggestedPrompts"}}
     base = None
     for tool, allowed in extras.items():
@@ -102,6 +102,20 @@ def check():
                  "marketplace drift")
         if tool == "codex":
             need(config["skills"] == "./skills/", "skills path")
+            meta = config["interface"]
+            limits = {"displayName": 30, "shortDescription": 30, "longDescription": 4000,
+                      "developerName": 80, "category": 80}
+            need(set(meta) == set(limits) | {"logo", "composerIcon", "capabilities", "defaultPrompt"},
+                 "unexpected listing fields")
+            for key, limit in limits.items():
+                need(isinstance(meta[key], str) and 0 < len(meta[key].strip()) <= limit,
+                     "listing length")
+            need(meta["developerName"] == "NOMVEX" and meta["category"] == "Developer Tools" and
+                 meta["capabilities"] == [] and meta["logo"] == meta["composerIcon"] ==
+                 "./assets/icon.png" and (ROOT / "assets/icon.png").is_file(), "listing identity")
+            starters = meta["defaultPrompt"]
+            need(isinstance(starters, list) and 1 <= len(set(starters)) == len(starters) <= 3 and
+                 all(isinstance(s, str) and 1 <= len(s) <= 128 for s in starters), "starter prompts")
         if tool == "antigravity":
             need(config["logo"] == "assets/nomvex.svg", "icon path")
     manifest = "".join(f"{h}  skills/{n}/SKILL.md\n" for n, h in sorted(checksums.items()))

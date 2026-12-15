@@ -48,5 +48,40 @@
     "en": "Volleyball review",
     "fr": "Analyser la réception",
     "ar": "تحليل استقبال الإرسال"
+  },
+  "session-resume": {
+    "en": "Resume a session",
+    "fr": "Reprendre une session",
+    "ar": "استئناف العمل"
+  },
+  "agent-routing": {
+    "en": "Assign agents",
+    "fr": "Répartir le travail",
+    "ar": "توزيع العمل والتصعيد"
+  },
+  "rule-check": {
+    "en": "Check project rules",
+    "fr": "Vérifier les consignes",
+    "ar": "تدقيق الالتزام بالقواعد"
+  },
+  "device-handoff": {
+    "en": "Check two devices",
+    "fr": "Vérifier deux appareils",
+    "ar": "اختبار جهازين"
+  },
+  "scope-change": {
+    "en": "Price a scope change",
+    "fr": "Chiffrer un ajout",
+    "ar": "تكلفة تعديل النطاق"
+  },
+  "template-check": {
+    "en": "Check template fields",
+    "fr": "Vérifier les champs",
+    "ar": "فحص حقول القالب"
+  },
+  "practice-rotation": {
+    "en": "Share court time",
+    "fr": "Répartir le temps de jeu",
+    "ar": "توزيع وقت الملعب"
   }
 }

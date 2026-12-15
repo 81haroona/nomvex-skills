@@ -2,19 +2,34 @@
 
 # NOMVEX Skills
 
-[العربية](docs/ar.md) · [Français](docs/fr.md) · [43 worked examples](https://81haroona.github.io/nomvex-skills/examples-en.html) · [Safety](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+[العربية](docs/ar.md) · [Français](docs/fr.md) · [71 worked examples](https://81haroona.github.io/nomvex-skills/examples-en.html) · [Safety](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
-**A deployment passed. Can a customer actually download the receipt?**
+**Your AI assistant timed out. Should the next one run the job again?**
 
-Ten portable [Agent Skills](https://agentskills.io/specification) for developers and teams who want to check a claim before acting on it. Each skill fits in one readable Markdown file and asks for sanitized excerpts. No shell commands, credentials, hooks, tracking code or runtime dependencies inside the skills.
+An export started on revision 8. The only receipt belongs to revision 7. A second request could duplicate the first. [Try the handoff](https://81haroona.github.io/nomvex-skills/#en/resume) and change the export status. See what to keep, what to check and when to pause.
 
-**[Try the release check](https://81haroona.github.io/nomvex-skills/#en/release)** · [Plan four tasks](https://81haroona.github.io/nomvex-skills/#en/plan) · [Browse 10 skills and 43 examples](https://81haroona.github.io/nomvex-skills/#en/skills)
+[![NOMVEX handoff showing why the original export needs a status check](assets/try-resume.png)](https://81haroona.github.io/nomvex-skills/#en/resume)
 
-No account or installation needed. Change the phone result from “Only the menu opened” to “Correct file downloaded” and watch the verdict change. [Try a case where a retry hides a failure.](https://81haroona.github.io/nomvex-skills/#en/release/live,pass,retry)
+**17 portable [Agent Skills](https://agentskills.io/specification)** with 71 fictional examples in English, French and Arabic. Each skill is one readable Markdown file. The examples work in your browser without an account or installation.
 
-[![NOMVEX release check showing a missing mobile download test](assets/try-release.png)](https://81haroona.github.io/nomvex-skills/#en/release)
+[Compare two answers](docs/trial.md) · [Check a release](https://81haroona.github.io/nomvex-skills/#en/release) · [Plan four tasks](https://81haroona.github.io/nomvex-skills/#en/plan) · [Browse all skills](https://81haroona.github.io/nomvex-skills/#en/skills)
 
-If a skill helped you catch a mistake, star the repository to find it again or [contribute a case](CONTRIBUTING.md) to help the next person.
+Give your assistant only sanitized notes. The skills can propose a checkpoint or a review plan. They have no persistent memory, background monitoring, model switching or permission controls. Your client decides what it can do.
+
+If this helps you catch a mistake, star the repository to find it again or [contribute a fictional case](CONTRIBUTING.md).
+
+## Pick a challenge
+
+Try one of these examples or download a short English worksheet with an answer key.
+
+| For | Try in the browser | Worksheet |
+| --- | --- | --- |
+| Developers | [Resume without repeating a verified test](https://81haroona.github.io/nomvex-skills/#en/skills/session-resume/0) | [An interrupted export](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-developers.md) |
+| Founders | [Fit a late request into 90 minutes](https://81haroona.github.io/nomvex-skills/#en/skills/scope-change/0) | [A change of scope](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-founders.md) |
+| Creators | [Check a translated email](https://81haroona.github.io/nomvex-skills/#en/skills/template-check/0) | [Missing template fields](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-creators.md) |
+| Coaches | [Allocate equal time to three squads](https://81haroona.github.io/nomvex-skills/#en/skills/practice-rotation/0) | [A five-squad rotation](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-coaches.md) |
+
+GitHub counts [worksheet downloads](docs/downloads.md). Read the [source files](worksheets) here if you prefer.
 
 ## Try it in a minute
 
@@ -45,6 +60,13 @@ python3 -B tools/verdict.py --warn-only < examples/release.json
 
 | Skill | Question it answers |
 | --- | --- |
+| [Session resume](skills/nomvex-session-resume/SKILL.md) | Which verified checks still count, and could a retry duplicate the work? |
+| [Agent routing](skills/nomvex-agent-routing/SKILL.md) | Who can review in parallel, and when should the owner stop or escalate? |
+| [Rule check](skills/nomvex-rule-check/SKILL.md) | Which project instructions apply to this change, and what supports compliance? |
+| [Device handoff](skills/nomvex-device-handoff/SKILL.md) | Did a form appear automatically on the device that held control? |
+| [Scope change](skills/nomvex-scope-change/SKILL.md) | What has to move if a new request enters a fixed budget? |
+| [Template check](skills/nomvex-template-check/SKILL.md) | Did a translated message keep the original fields and braces? |
+| [Practice rotation](skills/nomvex-practice-rotation/SKILL.md) | Can all groups get equal playing time within the available rounds? |
 | [Release verdict](skills/nomvex-release-verdict/SKILL.md) | Which parts of a release claim have direct evidence? |
 | [Reproduction matrix](skills/nomvex-repro-matrix/SKILL.md) | Which single change separates two possible causes? |
 | [Handoff review](skills/nomvex-review-handoff/SKILL.md) | What did a second reviewer actually verify? |
@@ -58,7 +80,7 @@ python3 -B tools/verdict.py --warn-only < examples/release.json
 
 ## Install only what you need
 
-Already use the [skills CLI](https://skills.sh/docs/cli)? List the ten skills without installing them. This runs the external CLI and fetches the public repository. Set `DISABLE_TELEMETRY=1` in your environment to opt out of CLI telemetry.
+Already use the [skills CLI](https://skills.sh/docs/cli)? List all 17 skills without installing them. This runs the external CLI and fetches the public repository. Set `DISABLE_TELEMETRY=1` in your environment to opt out of CLI telemetry.
 
 ```sh
 npx skills@1.11.0 add 81haroona/nomvex-skills --list
@@ -76,15 +98,15 @@ For a project-scoped manual install, inspect the chosen release, then copy one f
 With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), preview one version before installing it. Run the install command in the intended project. Use a reviewed full commit ID in place of the tag for an immutable reference.
 
 ```sh
-gh skill preview 81haroona/nomvex-skills nomvex-release-verdict@v1.0.0
-gh skill install 81haroona/nomvex-skills nomvex-release-verdict@v1.0.0 --agent claude-code --scope project
+gh skill preview 81haroona/nomvex-skills nomvex-session-resume@v1.1.0
+gh skill install 81haroona/nomvex-skills nomvex-session-resume@v1.1.0 --agent claude-code --scope project
 ```
 
 For another supported client, change the agent flag to `codex`, `antigravity-cli`, `github-copilot` or `cursor`. Check the installed files and use the client's skill selector. Avoid installing the same skill through multiple methods. For manual removal, remove only the folder you added.
 
 ### Install the full collection in Claude Code
 
-If you want all ten skills, inspect the [NOMVEX marketplace manifest](.claude-plugin/marketplace.json) first. In a compatible Claude Code session, the following command adds the publisher's GitHub marketplace and installs the collection.
+If you want all 17 skills, inspect the [NOMVEX marketplace manifest](.claude-plugin/marketplace.json) first. In a compatible Claude Code session, the following command adds the publisher's GitHub marketplace and installs the collection.
 
 ```text
 /plugin install nomvex-skills --marketplace 81haroona/nomvex-skills
