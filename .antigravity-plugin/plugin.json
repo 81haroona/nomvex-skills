@@ -1,0 +1,17 @@
+{
+  "name": "nomvex-skills",
+  "version": "1.0.0",
+  "description": "Audit software release claims, compare decisions and preserve meaning across languages using supplied evidence.",
+  "author": {
+    "name": "NOMVEX"
+  },
+  "repository": "https://github.com/81haroona/nomvex-skills",
+  "license": "Apache-2.0",
+  "displayName": "NOMVEX Skills",
+  "logo": "assets/nomvex.svg",
+  "suggestedPrompts": [
+    "Check whether these release notes support a live fix.",
+    "Plan regression tests from these two bug reports.",
+    "Check if this translation changes a promise."
+  ]
+}

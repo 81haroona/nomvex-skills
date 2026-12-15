@@ -1,0 +1,34 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Software delivery",
+      "description": "Separate what shipped from what a user actually observed.",
+      "skills": [
+        "nomvex-release-verdict",
+        "nomvex-repro-matrix",
+        "nomvex-review-handoff",
+        "nomvex-sprint-budget"
+      ]
+    },
+    {
+      "title": "Decisions and language",
+      "description": "Check the inputs behind a decision, brief or translation.",
+      "skills": [
+        "nomvex-constraint-pick",
+        "nomvex-source-check",
+        "nomvex-meaning-check",
+        "nomvex-project-brief"
+      ]
+    },
+    {
+      "title": "Field notes",
+      "description": "Make a testable plan from campaign or volleyball observations.",
+      "skills": [
+        "nomvex-content-test",
+        "nomvex-volley-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "revision": "r42",
+  "environment": "production",
+  "action": "download-receipt",
+  "clients": [
+    "desktop",
+    "mobile"
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "build",
+      "revision": "r42",
+      "environment": "ci"
+    },
+    {
+      "seq": 2,
+      "kind": "activate",
+      "revision": "r42",
+      "environment": "production"
+    },
+    {
+      "seq": 3,
+      "kind": "observe",
+      "revision": "r42",
+      "environment": "production",
+      "client": "desktop",
+      "action": "download-receipt",
+      "result": "pass",
+      "basis": "direct"
+    },
+    {
+      "seq": 4,
+      "kind": "observe",
+      "revision": "r42",
+      "environment": "production",
+      "client": "mobile",
+      "action": "open-menu",
+      "result": "pass",
+      "basis": "direct"
+    }
+  ]
+}

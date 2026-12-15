@@ -1,0 +1,14 @@
+{
+  "name": "nomvex",
+  "owner": {
+    "name": "NOMVEX"
+  },
+  "plugins": [
+    {
+      "name": "nomvex-skills",
+      "source": "./",
+      "description": "Audit software release claims, compare decisions and preserve meaning across languages using supplied evidence."
+    }
+  ],
+  "description": "Audit software release claims, compare decisions and preserve meaning across languages using supplied evidence."
+}
