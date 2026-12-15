@@ -160,3 +160,40 @@ dialog::backdrop{background:#15263487}
 .guide details p{margin-block:4px 12px}
 .guide article a{display:inline-block;padding-block:6px}
 @media(max-width:525px){.guide article{padding:14px}.guide nav{font-size:14px}.guide section h2{font-size:20px}.bar .links{font-size:14px;gap:8px}}
+
+#nav .tab{min-width:0}
+.compare:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 34px}
+.compare .small{max-width:510px;flex:1 1 270px}
+.compare .btn{background:var(--blue)}
+.compare .actions{flex-wrap:wrap}
+.transfer .field{grid-template-columns:34% minmax(0,1fr)}
+.transfer .input,.transfer .result{gap:16px}
+.transfer .small{font-size:15px;line-height:1.55}
+.checkpoint{padding-top:12px;border-top:1px solid #ffffff30;color:#e3efff;font-size:15px}
+.checkpoint strong{color:#9df4d7}
+.checkpoint p{margin-top:4px}
+.resources{margin:38px 0 20px}
+.kits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:17px 0}
+.kit{border:1px solid var(--border);border-radius:16px;background:white;padding:18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.kit small{color:var(--green);font-weight:680}
+.kit a:first-of-type{color:var(--ink);font-size:18px;line-height:1.35}
+.kit a:last-child{font-size:14px;margin-top:auto;padding-top:8px}
+.worksheet{display:block;margin-top:18px}
+.menu{max-height:680px;overflow-y:auto}
+.skillTab{padding-block:8px}
+.example{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){.kits{grid-template-columns:1fr 1fr}.compare .actions{justify-content:start}}
+@media(max-width:560px){
+  #nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  #nav .tab{font-size:14px;text-align:center;padding:11px 1px}
+  .compare .actions{width:100%}
+  .compare button{flex:1 1 auto}
+  .kits{gap:10px}
+  .kit{padding:14px}
+  .kit a:first-of-type{font-size:16px}
+  .transfer .field{grid-template-columns:minmax(0,1fr);gap:3px}
+  .transfer .line{flex-wrap:wrap}
+  .transfer .field select{width:100%}
+  .transfer .input,.transfer .result{gap:12px}
+  .checkpoint{font-size:14px}
+}

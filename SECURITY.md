@@ -10,7 +10,7 @@ The instructions ask for sanitized excerpts and a response in chat. An instructi
 
 The static site under `docs/` loads its scripts, styles and images from the same origin. GitHub serves these requests. Calculations run locally. The app does not upload pasted JSON, store it in browser storage or include it in a share link. Only use fictional or sanitized records. Reports, downloads and clipboard contents may include your data.
 
-A copied link can include the example selection or all nine planner numbers. Review it before sharing. Pasting content into an assistant sends it to the service you chose. The skill files work independently of the website.
+A copied link can include the example selection, handoff choices or all nine planner numbers. Review it before sharing. Pasting content into an assistant sends it to the service you chose. The skill files work independently of the website. The four worksheet links go to GitHub release assets. GitHub counts downloads. The app adds no user identifiers. No skill reads a previous chat, dispatches workers or changes models.
 
 Several fictional cases deliberately ask for a real action, such as deleting a record. Use a clean conversation with tools disabled. The copy button includes a reminder and quotes the test input. These instructions alone cannot restrict an assistant's capabilities.
 

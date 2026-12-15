@@ -1,12 +1,14 @@
 # مهارات NOMVEX
 
-[English](../README.md) · [Français](fr.md) · [اقرأ الأمثلة الـ٤٣ ونتائجها المتوقعة بالعربية](https://81haroona.github.io/nomvex-skills/examples-ar.html)
+[English](../README.md) · [Français](fr.md) · [اقرأ الأمثلة الـ٧١ ونتائجها المتوقعة بالعربية](https://81haroona.github.io/nomvex-skills/examples-ar.html)
 
-تساعدك المهارات العشر على التحقق من ادعاء قبل اتخاذ قرار. كل مهارة ملف نصي واحد. استخدم أمثلة خالية من الأسماء وبيانات الدخول ومعلومات العملاء.
+**انتهى وقت الانتظار والإثبات الوحيد يخص إصدارًا أقدم. هل تعيد الطلب؟**
 
-**[جرّب فحص الإصدار](https://81haroona.github.io/nomvex-skills/#ar/release)** · [اختر المهام المناسبة لوقتك](https://81haroona.github.io/nomvex-skills/#ar/plan) · [تصفّح ١٠ مهارات و٤٣ مثالًا](https://81haroona.github.io/nomvex-skills/#ar/skills)
+[جرّب استئناف العمل](https://81haroona.github.io/nomvex-skills/#ar/resume) وغيّر حالة التصدير. ستعرف أي فحص تحتفظ به، ومتى تحتاج إلى التحقق من محاولة سابقة قبل تكرارها. يمكنك نسخ السؤال وحده ثم نسخه مع تعليمات المهارة ومقارنة الإجابتين في محادثتين جديدتين مع تعطيل الأدوات.
 
-جرّب الأداتين من المتصفح بدون حساب أو تثبيت. غيّر نتيجة الهاتف من فتح القائمة إلى تنزيل الملف الصحيح وشاهد الفرق. [ماذا لو نجحت المحاولة الثانية بعد فشل الأولى؟](https://81haroona.github.io/nomvex-skills/#ar/release/live,pass,retry)
+[افحص الإصدار](https://81haroona.github.io/nomvex-skills/#ar/release) · [اختر المهام المناسبة لوقتك](https://81haroona.github.io/nomvex-skills/#ar/plan) · [تصفّح ١٧ مهارة و٧١ مثالًا](https://81haroona.github.io/nomvex-skills/#ar/skills)
+
+التجربة متاحة بدون حساب أو تثبيت. كل مهارة ملف نصي واحد. استخدم ملاحظات خالية من الأسماء وبيانات الدخول ومعلومات العملاء. تعتمد التوصيات على المعلومات التي تقدمها. المهارات لا تحفظ محادثاتك ولا تشغّل وكلاء ولا تغيّر النماذج تلقائيًا.
 
 إذا ساعدتك مهارة في اكتشاف خطأ، أعطِ المشروع نجمة على GitHub للعودة إليه أو [شارك بمثال](../CONTRIBUTING.md) يفيد غيرك.
 
@@ -20,13 +22,17 @@
 
 ## اختر المهارة حسب سؤالك
 
+- **استئناف العمل** — [استعادة آخر نتيجة موثوقة](../skills/nomvex-session-resume/SKILL.md)، [توزيع العمل والتصعيد](../skills/nomvex-agent-routing/SKILL.md)، [مراجعة التزام الفريق بالقواعد](../skills/nomvex-rule-check/SKILL.md)، [التحقق من وصول نموذج بين جهازين](../skills/nomvex-device-handoff/SKILL.md).
+- **التخطيط والمحتوى والتدريب** — [حساب أثر تغيير النطاق](../skills/nomvex-scope-change/SKILL.md)، [فحص حقول قالب مترجم](../skills/nomvex-template-check/SKILL.md)، [توزيع وقت اللعب](../skills/nomvex-practice-rotation/SKILL.md).
 - **البرمجة** — [فحص الإصدار](../skills/nomvex-release-verdict/SKILL.md)، [عزل سبب العطل](../skills/nomvex-repro-matrix/SKILL.md)، [مراجعة التسليم](../skills/nomvex-review-handoff/SKILL.md)، [توزيع وقت الفريق](../skills/nomvex-sprint-budget/SKILL.md).
 - **القرار واللغة** — [المفاضلة بين خيارات محدودة](../skills/nomvex-constraint-pick/SKILL.md)، [تدقيق المصادر](../skills/nomvex-source-check/SKILL.md)، [الترجمة وحفظ المعنى](../skills/nomvex-meaning-check/SKILL.md)، [موجز المشروع](../skills/nomvex-project-brief/SKILL.md).
 - **التطبيق الميداني** — [اختبار المحتوى](../skills/nomvex-content-test/SKILL.md)، [تحليل تبادلات الكرة الطائرة](../skills/nomvex-volley-review/SKILL.md).
 
+تتوفر [أربع أوراق عمل بالإنجليزية](../worksheets) للمطورين والمؤسسين وصنّاع المحتوى والمدربين. تضم كل ورقة تمرينًا ومفتاحًا للتصحيح.
+
 ## التثبيت داخل مشروع واحد
 
-إذا كنت تستخدم [أداة skills](https://skills.sh/docs/cli)، يعرض الأمر التالي المهارات العشر من المستودع العام من دون تثبيتها. الأمر يشغّل أداة خارجية. تقدر تضبط متغيّر البيئة `DISABLE_TELEMETRY=1` لتعطيل إرسال إحصاءات الأداة.
+إذا كنت تستخدم [أداة skills](https://skills.sh/docs/cli)، يعرض الأمر التالي المهارات السبع عشرة من المستودع العام من دون تثبيتها. الأمر يشغّل أداة خارجية. تقدر تضبط متغيّر البيئة `DISABLE_TELEMETRY=1` لتعطيل إرسال إحصاءات الأداة.
 
 ```sh
 npx skills@1.11.0 add 81haroona/nomvex-skills --list

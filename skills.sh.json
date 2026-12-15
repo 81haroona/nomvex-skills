@@ -3,13 +3,23 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Work across assistants",
+      "description": "Resume a session, delegate independent work and check the rules that apply.",
+      "skills": [
+        "nomvex-session-resume",
+        "nomvex-agent-routing",
+        "nomvex-rule-check"
+      ]
+    },
+    {
       "title": "Software delivery",
       "description": "Separate what shipped from what a user actually observed.",
       "skills": [
         "nomvex-release-verdict",
         "nomvex-repro-matrix",
         "nomvex-review-handoff",
-        "nomvex-sprint-budget"
+        "nomvex-sprint-budget",
+        "nomvex-device-handoff"
       ]
     },
     {
@@ -19,7 +29,9 @@
         "nomvex-constraint-pick",
         "nomvex-source-check",
         "nomvex-meaning-check",
-        "nomvex-project-brief"
+        "nomvex-project-brief",
+        "nomvex-scope-change",
+        "nomvex-template-check"
       ]
     },
     {
@@ -27,7 +39,8 @@
       "description": "Make a testable plan from campaign or volleyball observations.",
       "skills": [
         "nomvex-content-test",
-        "nomvex-volley-review"
+        "nomvex-volley-review",
+        "nomvex-practice-rotation"
       ]
     }
   ]

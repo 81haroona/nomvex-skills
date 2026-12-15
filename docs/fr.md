@@ -1,12 +1,14 @@
 # Compétences NOMVEX
 
-[English](../README.md) · [العربية](ar.md) · [Lire les 43 cas et leurs résultats attendus en français](https://81haroona.github.io/nomvex-skills/examples-fr.html)
+[English](../README.md) · [العربية](ar.md) · [Lire les 71 cas et leurs résultats attendus en français](https://81haroona.github.io/nomvex-skills/examples-fr.html)
 
-Dix compétences pour vérifier une affirmation à partir de notes anonymisées. Chaque compétence tient dans un fichier Markdown. Vous pouvez lire ses instructions et les essayer sur un exemple fictif avant toute installation.
+**L’attente a expiré. Le seul reçu concerne une version antérieure. Faut-il relancer l’export ?**
 
-**[Vérifier une version](https://81haroona.github.io/nomvex-skills/#fr/release)** · [Choisir les tâches réalisables](https://81haroona.github.io/nomvex-skills/#fr/plan) · [Parcourir 10 compétences et 43 exemples](https://81haroona.github.io/nomvex-skills/#fr/skills)
+[Essayez de reprendre la tâche](https://81haroona.github.io/nomvex-skills/#fr/resume) et modifiez le statut de l’export. Voyez quels contrôles restent valables et quelle preuve demander avant de relancer le travail. Pour comparer deux réponses, ouvrez deux conversations vierges, outils désactivés. Copiez le cas seul dans la première et le cas avec les consignes dans la seconde.
 
-Les deux outils fonctionnent dans le navigateur, sans compte ni installation. Remplacez l’ouverture du menu sur mobile par un téléchargement réussi et observez le verdict. [Que se passe-t-il si le premier essai échoue et le deuxième réussit ?](https://81haroona.github.io/nomvex-skills/#fr/release/live,pass,retry)
+[Vérifier une version](https://81haroona.github.io/nomvex-skills/#fr/release) · [Choisir les tâches réalisables](https://81haroona.github.io/nomvex-skills/#fr/plan) · [Parcourir 17 compétences et 71 exemples](https://81haroona.github.io/nomvex-skills/#fr/skills)
+
+Les exemples fonctionnent dans le navigateur, sans compte ni installation. Chaque compétence tient dans un fichier Markdown. Utilisez des notes anonymisées. Les consignes ne mémorisent pas vos sessions, ne lancent aucun agent et ne changent pas de modèle.
 
 Si une compétence vous a aidé à repérer une erreur, ajoutez une étoile au dépôt pour le retrouver ou [proposez un exemple](../CONTRIBUTING.md).
 
@@ -20,13 +22,17 @@ Ouvrez [la fiche de vérification](../skills/nomvex-release-verdict/SKILL.md) et
 
 ## Choisir une compétence
 
+- **Reprise du travail** — [Retrouver le dernier résultat vérifié](../skills/nomvex-session-resume/SKILL.md), [répartir les vérifications](../skills/nomvex-agent-routing/SKILL.md), [contrôler le respect des consignes](../skills/nomvex-rule-check/SKILL.md) ou [vérifier le transfert entre deux appareils](../skills/nomvex-device-handoff/SKILL.md).
+- **Organisation et contenu** — [Chiffrer un changement de périmètre](../skills/nomvex-scope-change/SKILL.md), [vérifier les champs d’un modèle traduit](../skills/nomvex-template-check/SKILL.md) ou [répartir le temps de jeu](../skills/nomvex-practice-rotation/SKILL.md).
 - **Livraison logicielle** — [Vérifier la version](../skills/nomvex-release-verdict/SKILL.md), [isoler un défaut](../skills/nomvex-repro-matrix/SKILL.md), [examiner une passation](../skills/nomvex-review-handoff/SKILL.md) ou [prévoir le temps de vérification](../skills/nomvex-sprint-budget/SKILL.md).
 - **Décisions et rédaction** — [Comparer des combinaisons](../skills/nomvex-constraint-pick/SKILL.md), [recouper les sources](../skills/nomvex-source-check/SKILL.md), [vérifier une traduction](../skills/nomvex-meaning-check/SKILL.md) ou [préparer une note de cadrage](../skills/nomvex-project-brief/SKILL.md).
 - **Sur le terrain** — [Comparer deux contenus](../skills/nomvex-content-test/SKILL.md) ou [analyser les échanges en réception au volley](../skills/nomvex-volley-review/SKILL.md).
 
+[Quatre fiches en anglais](../worksheets) proposent des exercices corrigés pour le développement, la création d’entreprise, la création de contenu et l’entraînement sportif.
+
 ## Installer dans un seul projet
 
-Si vous utilisez déjà [la CLI skills](https://skills.sh/docs/cli), cette commande lance l’outil externe et récupère le dépôt public pour lister les dix compétences sans les installer. Définissez la variable d’environnement `DISABLE_TELEMETRY=1` pour désactiver la télémétrie de la CLI.
+Si vous utilisez déjà [la CLI skills](https://skills.sh/docs/cli), cette commande lance l’outil externe et récupère le dépôt public pour lister les 17 compétences sans les installer. Définissez la variable d’environnement `DISABLE_TELEMETRY=1` pour désactiver la télémétrie de la CLI.
 
 ```sh
 npx skills@1.11.0 add 81haroona/nomvex-skills --list

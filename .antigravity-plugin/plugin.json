@@ -1,7 +1,7 @@
 {
   "name": "nomvex-skills",
-  "version": "1.0.0",
-  "description": "Audit software release claims, compare decisions and preserve meaning across languages using supplied evidence.",
+  "version": "1.1.0",
+  "description": "Resume interrupted work across AI assistants, check release evidence and plan changes from sanitized notes. Includes multilingual and team practice examples.",
   "author": {
     "name": "NOMVEX"
   },
@@ -10,8 +10,8 @@
   "displayName": "NOMVEX Skills",
   "logo": "assets/nomvex.svg",
   "suggestedPrompts": [
-    "Check whether these release notes support a live fix.",
-    "Plan regression tests from these two bug reports.",
-    "Check if this translation changes a promise."
+    "Resume this task without repeating completed work.",
+    "Split these checks between an owner and an independent reviewer.",
+    "Check the fields in this translated template."
   ]
 }
