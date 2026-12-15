@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Make seven decisions about one interrupted export. Practice handing work to another assistant in English, French or Arabic.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta property="og:title" content="NOMVEX Memory · Can you resume the job safely?">
+  <meta property="og:description" content="One interrupted job. Seven decisions. Choose before you see the explanation.">
+  <meta property="og:image" content="https://81haroona.github.io/nomvex-skills/cards/resume-en.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://81haroona.github.io/nomvex-skills/memory.html">
+  <link rel="icon" href="nomvex.svg">
+  <link rel="stylesheet" href="memory.css?v=1f488f643b048f77">
+  <title>NOMVEX Memory · Handoff practice</title>
+  <script defer src="memory.js?v=1b87a804e58be084"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" id="home" href="./" dir="ltr"><img width="40" height="40" src="nomvex.svg" alt="">NOMVEX <span>Memory</span></a>
+      <div class="tools">
+        <select id="lang" aria-label="Language · Langue · اللغة" dir="ltr">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+        </select>
+        <a class="github" href="https://github.com/81haroona/nomvex-skills" dir="ltr">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>
+      <h1>Can the next assistant resume?</h1>
+      <p>An export for revision 8 timed out. The only receipt belongs to revision 7. Check the original request before resubmitting it.</p>
+      <p>Enable JavaScript for the seven practice cases or <a href="https://github.com/81haroona/nomvex-skills/tree/main/memory">read the local Memory guide</a>.</p>
+    </noscript>
+    <div id="lab" hidden>
+      <section class="intro">
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </section>
+      <div class="toolbar">
+        <label id="caseLabel" for="case"></label>
+        <select id="case"></select>
+        <span id="score"></span>
+        <button id="reset" type="button" class="plain"></button>
+      </div>
+      <div class="board">
+        <section class="facts" aria-labelledby="job" tabindex="-1">
+          <div class="row"><span id="fiction"></span><bdi dir="ltr">J8 · r8</bdi></div>
+          <h2 id="job"></h2>
+          <p id="scope"></p>
+          <dl>
+            <div id="record"><dt id="recordLabel"></dt><dd id="recordText"></dd></div>
+            <div id="timer"><dt id="timerLabel"></dt><dd id="timerText"></dd>
+              <progress max="40" id="clock" aria-labelledby="timerLabel timerText"></progress>
+            </div>
+            <div id="rule"><dt id="ruleLabel"></dt><dd id="ruleText"></dd></div>
+          </dl>
+        </section>
+        <section class="decision" aria-labelledby="question">
+          <h2 id="question"></h2>
+          <div id="options" role="group" aria-labelledby="question"></div>
+          <button type="button" id="reveal" class="primary" disabled></button>
+          <div id="feedback" role="status" aria-atomic="true"></div>
+          <button type="button" id="next" class="primary" hidden></button>
+        </section>
+      </div>
+      <section id="handoff">
+        <div>
+          <h2 id="copyLabel"></h2>
+          <p id="copyHint"></p>
+        </div>
+        <button type="button" id="copy"></button>
+        <span role="status" id="copied"></span>
+        <details id="preview">
+          <summary id="previewLabel"></summary>
+          <pre id="checkpoint" tabindex="0"></pre>
+        </details>
+      </section>
+      <aside>
+        <p id="boundary"></p>
+        <a id="local" href="https://github.com/81haroona/nomvex-skills/tree/main/memory"></a>
+      </aside>
+      <section class="pairs">
+        <h2 id="pairTitle"></h2>
+        <div id="pairs"></div>
+      </section>
+      <footer>
+        <a href="./" id="all"></a>
+        <a id="challenge" href="https://github.com/81haroona/nomvex-skills/blob/main/docs/challenges.md"></a>
+        <a href="https://github.com/81haroona/nomvex-skills/blob/main/CONTRIBUTING.md" id="contribute"></a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

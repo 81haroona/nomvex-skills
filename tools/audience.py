@@ -1,13 +1,13 @@
 """Compare GitHub release asset downloads, not unique people or installations.
 
-Save the REST release object for v1.1.0 at each observation. Capture times
+Save the REST release object for v1.1.0 or v1.2.0 at each observation. Capture times
 separately. Do not infer the measurement window from asset timestamps.
 """
 import json
 from pathlib import Path
 import sys
 
-TAG = "v1.1.0"
+TAGS = ("v1.1.0", "v1.2.0")
 TRACKS = ("developers", "founders", "creators", "coaches")
 NAMES = {f"nomvex-{track}.md": track for track in TRACKS}
 LIMIT = 4 * 1024 * 1024
@@ -40,7 +40,7 @@ def snapshot(stream):
     require(len(raw) <= LIMIT)
     data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields,
                       parse_constant=invalid_constant)
-    require(isinstance(data, dict) and data.get("tag_name") == TAG)
+    require(isinstance(data, dict) and data.get("tag_name") in TAGS)
     require(data.get("draft", False) is False)
     release_id = integer(data.get("id"))
     require(isinstance(data.get("assets"), list))
@@ -56,7 +56,7 @@ def snapshot(stream):
         if name not in NAMES:
             continue
         require(asset.get("state") == "uploaded")
-        key = (release_id, asset_id, integer(asset.get("size")))
+        key = (data["tag_name"], release_id, asset_id, integer(asset.get("size")))
         tracks[NAMES[name]] = (key, integer(asset.get("download_count"), 0))
     require(len(tracks) == len(TRACKS))
     return tracks
@@ -96,7 +96,7 @@ def main(args):
                 baseline = snapshot(stream)
         current = snapshot(sys.stdin.buffer)
     except (ValueError, RecursionError, OSError, OverflowError):
-        print("Invalid or unreadable v1.1.0 snapshot. Check the four uploaded assets.",
+        print("Invalid or unreadable release snapshot. Check the four uploaded assets.",
               file=sys.stderr)
         return 2
     print(json.dumps(summarize(current, baseline), separators=(",", ":")))

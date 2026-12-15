@@ -212,3 +212,8 @@ dialog::backdrop{background:#15263487}
 .challenge-case{margin:26px 0;display:grid;gap:14px;max-width:66ch}
 @media(max-width:690px){.challenge{display:flex;flex-direction:column}.challenge dl,.challenge .audience{align-self:stretch}}
 @media(min-width:1150px){.challenge{aspect-ratio:1200/630}}
+
+.memory-link{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #bbd5e9;background:#edf6ff;color:var(--ink);border-radius:16px;padding:18px 22px;margin-top:24px}
+.memory-link strong{color:var(--blue)}
+.memory-link span{font-size:15px;flex:1 1 270px;font-weight:450}
+.memory-link b{font-size:15px;color:var(--blue)}

@@ -2,6 +2,8 @@
 
 [English](../README.md) · [العربية](ar.md) · [Lire les 71 cas et leurs résultats attendus en français](https://81haroona.github.io/nomvex-skills/examples-fr.html)
 
+[Testez sept décisions avec NOMVEX Memory](https://81haroona.github.io/nomvex-skills/memory.html#fr) ou consultez le [guide local](../memory/README.md). Les exercices utilisent des exemples fictifs. Le programme facultatif conserve l’état de la tâche sur votre appareil et bloque les doublons pour les opérations qui passent par lui.
+
 **L’attente a expiré. Le seul reçu concerne une version antérieure. Faut-il relancer l’export ?**
 
 [Essayez de reprendre la tâche](https://81haroona.github.io/nomvex-skills/resume-fr.html) et modifiez le statut de l’export. Voyez quels contrôles restent valables et quelle preuve demander avant de relancer le travail. Pour comparer deux réponses, ouvrez deux conversations vierges, outils désactivés. Copiez le cas seul dans la première et le cas avec les consignes dans la seconde.

@@ -4,6 +4,8 @@
 
 [العربية](docs/ar.md) · [Français](docs/fr.md) · [71 worked examples](https://81haroona.github.io/nomvex-skills/examples-en.html) · [Safety](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
+**New in 1.2** · [Try seven Memory challenges](https://81haroona.github.io/nomvex-skills/memory.html#en) · [Run the local controller](memory/README.md) · [See the three-client trial](memory/benchmark/trial.md) · [Compare one skill with two](docs/challenges.md)
+
 **Your AI assistant timed out. Should the next one run the job again?**
 
 An export started on revision 8. The only receipt belongs to revision 7. A second request could duplicate the first. [Try the handoff](https://81haroona.github.io/nomvex-skills/resume-en.html) and change the export status. See what to keep, what to check and when to pause.
@@ -24,10 +26,10 @@ Try one of these examples or download a short English worksheet with an answer k
 
 | For | Try in the browser | Worksheet |
 | --- | --- | --- |
-| Developers | [Resume without repeating a verified test](https://81haroona.github.io/nomvex-skills/developers-en.html) | [An interrupted export](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-developers.md) |
-| Founders | [Fit a late request into 90 minutes](https://81haroona.github.io/nomvex-skills/founders-en.html) | [A change of scope](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-founders.md) |
-| Creators | [Check a translated email](https://81haroona.github.io/nomvex-skills/creators-en.html) | [Missing template fields](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-creators.md) |
-| Coaches | [Allocate equal time to three squads](https://81haroona.github.io/nomvex-skills/coaches-en.html) | [A five-squad rotation](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-coaches.md) |
+| Developers | [Resume without repeating a verified test](https://81haroona.github.io/nomvex-skills/developers-en.html) | [An interrupted export](https://github.com/81haroona/nomvex-skills/releases/download/v1.2.0/nomvex-developers.md) |
+| Founders | [Fit a late request into 90 minutes](https://81haroona.github.io/nomvex-skills/founders-en.html) | [A change of scope](https://github.com/81haroona/nomvex-skills/releases/download/v1.2.0/nomvex-founders.md) |
+| Creators | [Check a translated email](https://81haroona.github.io/nomvex-skills/creators-en.html) | [Missing template fields](https://github.com/81haroona/nomvex-skills/releases/download/v1.2.0/nomvex-creators.md) |
+| Coaches | [Allocate equal time to three squads](https://81haroona.github.io/nomvex-skills/coaches-en.html) | [A five-squad rotation](https://github.com/81haroona/nomvex-skills/releases/download/v1.2.0/nomvex-coaches.md) |
 
 GitHub counts [worksheet downloads](docs/downloads.md). Read the [source files](worksheets) here if you prefer.
 
@@ -98,8 +100,8 @@ For a project-scoped manual install, inspect the chosen release, then copy one f
 With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), preview one version before installing it. Run the install command in the intended project. Use a reviewed full commit ID in place of the tag for an immutable reference.
 
 ```sh
-gh skill preview 81haroona/nomvex-skills nomvex-session-resume@v1.1.0
-gh skill install 81haroona/nomvex-skills nomvex-session-resume@v1.1.0 --agent claude-code --scope project
+gh skill preview 81haroona/nomvex-skills nomvex-session-resume@v1.2.0
+gh skill install 81haroona/nomvex-skills nomvex-session-resume@v1.2.0 --agent claude-code --scope project
 ```
 
 For another supported client, change the agent flag to `codex`, `antigravity-cli`, `github-copilot` or `cursor`. Check the installed files and use the client's skill selector. Avoid installing the same skill through multiple methods. For manual removal, remove only the folder you added.
