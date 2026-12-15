@@ -32,6 +32,8 @@ The last three commands require their respective CLIs. If a reviewed skill chang
 
 ## Check the website
 
+Any change to a script or stylesheet needs a fresh `python3 -B tools/build_site.py` run. Commit the updated HTML links so returning visitors load the new files together.
+
 Run `python3 -B tools/build_site.py --check` to compare the catalog and icons with their reviewed sources. After a reviewed source change, run the same command without `--check` and inspect the diff. The test command above also checks the browser logic when Node.js 20 or later is available. It compares release decisions with the Python checker and checks the planner against 5,000 cases, including ties and zero-cost options.
 
 Serve only `docs/` on loopback with `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs`. Test English, French and Arabic at mobile and desktop widths. Check that copying a link restores the chosen example and that raw JSON has no link button. Test the download against the original skill file.

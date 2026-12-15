@@ -1,4 +1,5 @@
 """Regressions for stable, localized examples and their public links."""
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -57,6 +58,18 @@ class ExamplePages(unittest.TestCase):
                 for (_, ref), (_, actual) in zip(entry["cases"]["en"], entry["cases"][lang]):
                     if ref.startswith(("UNKNOWN.", "HOLD.")):
                         self.assertEqual(ref.split(".")[0], actual.split(".")[0])
+
+    def test_assets_use_content_hashes(self):
+        for path, body in self.files.items():
+            if not path.endswith(".html"):
+                continue
+            names = ["site.css"]
+            if path == "index.html":
+                names.extend(["app.js", "engine.js", "catalog.js"])
+            for name in names:
+                original = (ROOT / "docs" / name).read_bytes()
+                fingerprint = hashlib.sha256(original).hexdigest()[:16]
+                self.assertIn(f'"{name}?v={fingerprint}"', body.decode())
 
     def test_sitemap(self):
         urls = ElementTree.fromstring(self.files["sitemap.xml"]).findall(".//{*}loc")

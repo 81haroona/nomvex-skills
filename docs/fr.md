@@ -26,6 +26,14 @@ Ouvrez [la fiche de vérification](../skills/nomvex-release-verdict/SKILL.md) et
 
 ## Installer dans un seul projet
 
+Si vous utilisez déjà [la CLI skills](https://skills.sh/docs/cli), cette commande lance l’outil externe et récupère le dépôt public pour lister les dix compétences sans les installer. Définissez la variable d’environnement `DISABLE_TELEMETRY=1` pour désactiver la télémétrie de la CLI.
+
+```sh
+npx skills@1.11.0 add 81haroona/nomvex-skills --list
+```
+
+Pour sélectionner une seule compétence, remplacez `--list` par `--skill nomvex-meaning-check` et vérifiez les destinations proposées. Choisissez une seule méthode d’installation.
+
 Inspectez le dossier choisi dans [skills](../skills). Copiez ce dossier avec son nom dans `.claude/skills/` pour Claude Code ou `.agents/skills/` pour Codex et Antigravity. Comparez les versions avant de remplacer un dossier existant.
 
 Ces consignes ne demandent ni clés ni exécution de code. Les autorisations, les coûts et le traitement des données dépendent de votre assistant. Consultez les [précautions](../SECURITY.md) et les [cas d’essai](../examples/cases.json).
