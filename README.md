@@ -8,6 +8,14 @@
 
 Ten portable [Agent Skills](https://agentskills.io/specification) for developers and teams who want to check a claim before acting on it. Each skill fits in one readable Markdown file and asks for sanitized excerpts. No shell commands, credentials, hooks, tracking code or runtime dependencies inside the skills.
 
+**[Try the release check](https://81haroona.github.io/nomvex-skills/#en/release)** · [Plan four tasks](https://81haroona.github.io/nomvex-skills/#en/plan) · [Browse 10 skills and 43 examples](https://81haroona.github.io/nomvex-skills/#en/skills)
+
+No account or installation needed. Change the phone result from “Only the menu opened” to “Correct file downloaded” and watch the verdict change. [Try a case where a retry hides a failure.](https://81haroona.github.io/nomvex-skills/#en/release/live,pass,retry)
+
+[![NOMVEX release check showing a missing mobile download test](assets/try-release.png)](https://81haroona.github.io/nomvex-skills/#en/release)
+
+If a skill helped you catch a mistake, star the repository to find it again or [contribute a case](CONTRIBUTING.md) to help the next person.
+
 ## Try it in a minute
 
 Read [Release verdict](skills/nomvex-release-verdict/SKILL.md). Give your assistant that instruction file and the example below, or select the skill in your client. No repository access is needed.

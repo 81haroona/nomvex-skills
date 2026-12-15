@@ -6,6 +6,12 @@ The distributed folders under `skills/` contain one Markdown file each. Their he
 
 The instructions ask for sanitized excerpts and a response in chat. An instruction file cannot enforce permissions. Your assistant may have tools, additional instructions, retention settings or network access of its own. Start in a project with no credentials, disable unneeded tools and review what will be sent to your model provider. Do not paste raw logs, personal data or confidential source material.
 
+## Browser tools
+
+The static site under `docs/` loads its scripts, styles and images from the same origin. GitHub serves these requests. Calculations run locally. The app does not upload pasted JSON, store it in browser storage or include it in a share link. Only use fictional or sanitized records. Reports, downloads and clipboard contents may include your data.
+
+A copied link can include the example selection or all nine planner numbers. Review it before sharing. Pasting content into an assistant sends it to the service you chose. The skill files work independently of the website.
+
 ## Inspect a release
 
 1. Check the repository owner, the release revision and the complete folder you intend to use. Reject unfamiliar files, links, automatic commands or unexpected configuration.
