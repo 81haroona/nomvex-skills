@@ -28,10 +28,12 @@ def read(data):
 class Audience(unittest.TestCase):
     def test_distinct_releases_never_have_a_shared_baseline(self):
         older = release()
-        newer = {**older, "tag_name": "v1.2.0"}
-        for row in summarize(read(newer), read(older)).values():
-            self.assertEqual(row["status"], "replaced")
-            self.assertIsNone(row["delta"])
+        for version in ("v1.2.0", "v1.2.1"):
+            newer = {**older, "tag_name": version}
+            for row in summarize(read(newer), read(older)).values():
+                self.assertEqual(row["status"], "replaced")
+                self.assertIsNone(row["delta"])
+            older = newer
 
     def test_exact_tracks_zero_and_extra_asset(self):
         data = release()

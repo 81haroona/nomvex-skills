@@ -39,6 +39,8 @@ python -B -m memory history example chart
 
 Each accepted change increments the version. Read the new version before the next change. Use `advance` only after verification, with a different revision and a reason. The task clock continues, and required evidence must be supplied again. Give a new, separately authorized task a fresh ID.
 
+The board shows seconds to the first recorded evidence (including a rule attestation) and seconds to a verified result from task creation. A finished task stops accumulating elapsed time. The work decision still reflects the current clock. An expired budget cannot authorize a new action. Compare elapsed times only for similar tasks under the same conditions. A confirmed active worker should be monitored. A pending attempt with unknown status needs a status check.
+
 ## Share one checkpoint on purpose
 
 Inspect `handoff` **before** sharing it. For the pending example at version 4, the next command sends one request to the selected CLI. Use the actual version if it changed.
@@ -85,7 +87,7 @@ def run_once(dispatch):
     return reserved["attempt"], result
 ```
 
-The host supplies a trusted function taking an attempt ID and remaining hard budget in seconds. Use that ID as the downstream idempotency key if supported. Validate the response against the original request before recording `observe`. A crash after reservation leaves the operation pending. External services can have additional failure modes. The journal cannot guarantee exactly-once effects.
+The host supplies a trusted function taking an attempt ID and seconds remaining until the next applicable checkpoint or hard cap. The host must honor that timeout. The fixed bundle check passes it directly to the subprocess. Use that ID as the downstream idempotency key if supported. Validate the response against the original request before recording `observe`. A crash after reservation leaves the operation pending. External services can have additional failure modes. The journal cannot guarantee exactly-once effects.
 
 For a real read-only job in a clean, trusted NOMVEX Skills checkout, initialize project `nomvex-skills`, task `verify-bundle` (or `verify-bundle-RELEASE` with a lowercase suffix) and revision equal to the full Git commit. Verify and attest the rules. Run `python -B -m memory verify-bundle PROJECT TASK REV VERSION codex`. It checks the revision and working tree, guards a fixed invocation of `tools/check.py`, checks the checkout again and records an output digest. It does not publish.
 

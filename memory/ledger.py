@@ -84,9 +84,29 @@ def gate(s, actor, action, now):
     return decision
 
 
+def elapsed_seconds(s, now):
+    if s["status"] == "verified":
+        now = s["verified_at"] if s.get("verified_at") is not None else s["updated"]
+    return now - s["started"]
+
+
+def dispatch_seconds(s, now):
+    """Time left before the earliest applicable stop, checked after reservation."""
+    need(s["status"] == "pending" and not s["halted"], "CHECK_STATUS")
+    need(now >= s["updated"], "CLOCK_REGRESSION")
+    end = s["started"] + s["cap"]
+    need(now < end, "TIME_CAP")
+    need(now < s["dispatch_until"], "OVERRUN_REVIEW")
+    return min(end, s["dispatch_until"]) - now
+
+
 def summary(s, now):
-    elapsed = now - s["started"]
-    return {**s, "elapsed_s": elapsed, "remaining_s": max(0, s["cap"] - elapsed),
+    finished = s["status"] == "verified"
+    elapsed = elapsed_seconds(s, now)
+    first = s["first_evidence"]
+    return {**s, "elapsed_s": elapsed, "remaining_s": 0 if finished else max(0, s["cap"] - elapsed),
+            "first_evidence_s": first - s["started"] if first is not None else None,
+            "time_to_result_s": elapsed if finished else None,
             "overrun_s": max(0, elapsed - s["estimate"]),
             "missing": sorted(set(s["required"]) - set(s["passed"])),
             "work": gate(s, s["writer"], "work", now),
@@ -155,6 +175,15 @@ class Ledger:
         s = load(row[2])
         need((s["version"], s["updated"], s["project"], s["task"]) ==
              (row[0], row[1], project, task), "CORRUPT_RECORD")
+        if s["status"] == "verified" and s.get("verified_at") is None:
+            # Earlier journals could record another consultation after verification.
+            old = con.execute("SELECT stamp FROM events WHERE project=? AND task=? "
+                              "AND kind IN ('observe','reconcile') ORDER BY version DESC LIMIT 1",
+                              (project, task)).fetchone()
+            need(old and s["started"] <= old[0] <= s["updated"], "CORRUPT_RECORD")
+            s["verified_at"] = old[0]
+        if s["status"] == "active" and not s["halted"]:
+            s["next"] = "monitor-active-worker"
         return s
 
     @staticmethod
@@ -198,7 +227,7 @@ class Ledger:
             for (task,) in tasks:
                 state = summary(self._latest(con, project, task), now)
                 keys = ("writer", "goal", "status", "resource", "missing", "work", "next",
-                        "remaining_s", "overrun_s", "halted")
+                        "remaining_s", "overrun_s", "first_evidence_s", "time_to_result_s", "halted")
                 result.append({**scope(state), **{key: state[key] for key in keys}})
             return result
 
@@ -296,9 +325,10 @@ def _transition(s, op, args, now):
             outcome = "conflict"
         else:
             need(status in ("pending", "active") and outcome != status, "ALREADY_RECORDED")
-        step = {"active": "check-original-attempt", "verified": "done",
+        step = {"active": "monitor-active-worker", "verified": "done",
                 "partial": "reconcile", "conflict": "reconcile", "failed": "review-failure"}
-        s.update(status=outcome, proof=evidence, next=step[outcome])
+        s.update(status=outcome, proof=evidence, next=step[outcome],
+                 verified_at=now if outcome == "verified" else None)
         if outcome == "failed":
             count, previous, repeats = s["before_attempt"]
             s["failures"] = count + 1
@@ -346,7 +376,8 @@ def _transition(s, op, args, now):
         s.update(previous=dict(revision=s["revision"], proof=s["proof"], change=evidence),
                  revision=args["revision"], attempt=None, status="ready", failure=None, repeats=0,
                  failures=0, last_change=None,
-                 proof=None, proofs={}, passed=[], next="verify-rules", tier=TIERS[0], advice=None)
+                 proof=None, proofs={}, passed=[], next="verify-rules", tier=TIERS[0], advice=None,
+                 verified_at=None)
         reset_approvals(s)
     elif op == "next":
         need(status in ("ready", "failed"), "NOT_EDITABLE")
