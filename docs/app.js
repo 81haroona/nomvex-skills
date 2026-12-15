@@ -62,8 +62,7 @@
     setTimeout(()=> URL.revokeObjectURL(link.href),3000);
   }
   function share() {
-    const url = new URL(location.href);
-    url.search = "";
+    const url = new URL("./", location.href);
     let hash = lang + "/" + mode;
     if (mode === "resume") hash += "/" + state.join(",");
     if (mode === "release") {
@@ -75,8 +74,17 @@
       hash += "/" + [budget,...costs.flat()].join(",");
     }
     if (mode === "skills") hash += "/" + selected + "/" + example;
-    url.hash = hash;
-    copy(url.href);
+    const entry = document.documentElement.dataset.entry;
+    if (entry === hash || (entry === lang+"/resume" && mode === "resume" &&
+        state.join(",") === resumeDefaults().join(","))) {
+      const direct = new URL(location.href);
+      direct.hash = "";
+      direct.search = "";
+      copy(direct.href);
+    } else {
+      url.hash = hash;
+      copy(url.href);
+    }
   }
 
   // Update navigation without putting pasted JSON or typed budgets in history.
@@ -91,7 +99,8 @@
 
   function readLink() {
     reset();
-    const [lc,tab,params,n] = location.hash.slice(1,220).split("/");
+    const route = location.hash.slice(1,220) || document.documentElement.dataset.entry || "";
+    const [lc,tab,params,n] = route.split("/");
     const browser = navigator.language.split("-")[0];
     lang = supported.includes(lc) ? lc : supported.includes(browser) ? browser : "en";
     mode = modes.includes(tab) ? tab : "resume";

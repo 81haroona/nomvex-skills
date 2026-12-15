@@ -6,9 +6,9 @@
 
 **Your AI assistant timed out. Should the next one run the job again?**
 
-An export started on revision 8. The only receipt belongs to revision 7. A second request could duplicate the first. [Try the handoff](https://81haroona.github.io/nomvex-skills/#en/resume) and change the export status. See what to keep, what to check and when to pause.
+An export started on revision 8. The only receipt belongs to revision 7. A second request could duplicate the first. [Try the handoff](https://81haroona.github.io/nomvex-skills/resume-en.html) and change the export status. See what to keep, what to check and when to pause.
 
-[![NOMVEX handoff showing why the original export needs a status check](assets/try-resume.png)](https://81haroona.github.io/nomvex-skills/#en/resume)
+[![NOMVEX handoff showing why the original export needs a status check](assets/try-resume.png)](https://81haroona.github.io/nomvex-skills/resume-en.html)
 
 **17 portable [Agent Skills](https://agentskills.io/specification)** with 71 fictional examples in English, French and Arabic. Each skill is one readable Markdown file. The examples work in your browser without an account or installation.
 
@@ -24,10 +24,10 @@ Try one of these examples or download a short English worksheet with an answer k
 
 | For | Try in the browser | Worksheet |
 | --- | --- | --- |
-| Developers | [Resume without repeating a verified test](https://81haroona.github.io/nomvex-skills/#en/skills/session-resume/0) | [An interrupted export](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-developers.md) |
-| Founders | [Fit a late request into 90 minutes](https://81haroona.github.io/nomvex-skills/#en/skills/scope-change/0) | [A change of scope](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-founders.md) |
-| Creators | [Check a translated email](https://81haroona.github.io/nomvex-skills/#en/skills/template-check/0) | [Missing template fields](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-creators.md) |
-| Coaches | [Allocate equal time to three squads](https://81haroona.github.io/nomvex-skills/#en/skills/practice-rotation/0) | [A five-squad rotation](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-coaches.md) |
+| Developers | [Resume without repeating a verified test](https://81haroona.github.io/nomvex-skills/developers-en.html) | [An interrupted export](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-developers.md) |
+| Founders | [Fit a late request into 90 minutes](https://81haroona.github.io/nomvex-skills/founders-en.html) | [A change of scope](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-founders.md) |
+| Creators | [Check a translated email](https://81haroona.github.io/nomvex-skills/creators-en.html) | [Missing template fields](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-creators.md) |
+| Coaches | [Allocate equal time to three squads](https://81haroona.github.io/nomvex-skills/coaches-en.html) | [A five-squad rotation](https://github.com/81haroona/nomvex-skills/releases/download/v1.1.0/nomvex-coaches.md) |
 
 GitHub counts [worksheet downloads](docs/downloads.md). Read the [source files](worksheets) here if you prefer.
 
