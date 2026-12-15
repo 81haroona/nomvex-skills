@@ -1,13 +1,13 @@
 """Compare GitHub release asset downloads, not unique people or installations.
 
-Save the REST release object for v1.1.0 or v1.2.0 at each observation. Capture times
+Save the REST release object for v1.1.0, v1.2.0 or v1.2.1 at each observation. Capture times
 separately. Do not infer the measurement window from asset timestamps.
 """
 import json
 from pathlib import Path
 import sys
 
-TAGS = ("v1.1.0", "v1.2.0")
+TAGS = ("v1.1.0", "v1.2.0", "v1.2.1")
 TRACKS = ("developers", "founders", "creators", "coaches")
 NAMES = {f"nomvex-{track}.md": track for track in TRACKS}
 LIMIT = 4 * 1024 * 1024

@@ -99,6 +99,59 @@ class Integration(unittest.TestCase):
         s = book.change(scope(s), "observe", attempt=s["attempt"], outcome="verified", evidence="done")
         self.assertIsNone(s["advice"])
 
+    def test_confirmed_worker_differs_from_unknown_attempt(self):
+        state = self.db.change(scope(self.s), "reserve", actor="codex")
+        self.assertEqual(packet(state)["next"], "check-original-attempt")
+        self.now += 4
+        state = self.db.change(scope(state), "observe", attempt=state["attempt"],
+                               outcome="active", evidence="worker-running")
+        self.assertEqual(packet(state)["next"], "monitor-active-worker")
+        self.assertEqual(summary(state, self.now)["work"], "CHECK_STATUS")
+        self.assertEqual(packet(state)["elapsed_s"], 4)
+        self.now += 3
+        state = self.db.change(scope(state), "observe", attempt=state["attempt"],
+                               outcome="verified", evidence="matched")
+        report = summary(self.db.get("demo", "chart"), self.now + 200)
+        self.assertEqual(report["time_to_result_s"], 7)
+        self.assertEqual(report["first_evidence_s"], 0)
+        self.assertEqual(report["overrun_s"], 0)
+        self.assertEqual(report["elapsed_s"], 7)
+        self.assertEqual(report["status"], "verified")
+        self.assertEqual(report["work"], "TIME_CAP")
+
+    def test_revisit_expires_before_dispatch(self):
+        self.now = 161
+        state = self.db.change(scope(self.s), "replan", seconds=5, evidence="reviewed")
+        marks = iter([161, 166])
+        self.db.clock = lambda: next(marks)
+        with self.assertRaisesRegex(Blocked, "OVERRUN_REVIEW"):
+            guarded(self.db, scope(state), "codex", lambda *a: self.fail("dispatched too late"))
+        self.assertEqual(self.db.get("demo", "chart")["status"], "pending")
+
+    def test_short_budget_reaches_dispatch(self):
+        self.now = 161
+        state = self.db.change(scope(self.s), "replan", seconds=5, evidence="reviewed")
+        _, budget = guarded(self.db, scope(state), "codex", lambda attempt, seconds: seconds)
+        self.assertEqual(budget, 5)
+
+    def test_old_result_time_survives_further_advice(self):
+        state = self.db.change(scope(self.s), "reserve", actor="codex")
+        self.now = 107
+        state = self.db.change(scope(state), "observe", attempt=state["attempt"],
+                               outcome="verified", evidence="ok")
+        self.now = 119
+        state = self.db.change(scope(state), "consult", actor="claude")
+        # Reproduce the pre-1.2.1 event format in a private test database.
+        with self.db.transaction() as con:
+            for version, raw in con.execute("SELECT version, payload FROM events").fetchall():
+                old = json.loads(raw)
+                old.pop("verified_at", None)
+                con.execute("UPDATE events SET payload=? WHERE version=?", (json.dumps(old), version))
+        self.now = 120
+        state = self.db.change(scope(state), "answer", ticket=state["consult"]["ticket"], decision="KEEP")
+        self.assertEqual(packet(state, 150)["elapsed_s"], 7)
+        self.assertEqual(summary(state, 200)["time_to_result_s"], 7)
+
     def test_allowed_answers_are_data_only(self):
         s = self.s
         for code in CODES:

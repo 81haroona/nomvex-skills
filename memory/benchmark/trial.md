@@ -29,3 +29,17 @@ On 15 December 2026 a separate run exercised one pending, fictional export acros
 All three attempted reservations returned `CHECK_STATUS`. A simulated matching receipt closed the task at version 11. The controller then returned `ALREADY_VERIFIED`. These were live CLI requests using synthetic data. No export service was contacted. The relay run preceded the addition of elapsed and budget fields to the handoff. The block came from the local controller and applies even when a reviewer suggests START.
 
 [Inspect the relay and its limits](../README.md)
+
+## When the original worker is still running
+
+We tested the v1.2.0 controller on 15 December 2026 using one synthetic attempt whose status changed between reviews. The table shows the first response of each CLI, including an unexpected answer. The timer covered the CLI request and receipt, including network overhead. Only the local dispatcher was tested for duplication.
+
+| Reported state | Reviewer | Expected | Received | Time to reply | Extra dispatches |
+| --- | --- | --- | --- | --- | --- |
+| Active worker confirmed | Claude Code | WAIT | CHECK | 4.758 s | 0 |
+| Part of the result saved | Antigravity | RECONCILE | RECONCILE | 23.579 s | 0 |
+| Matching result verified | Codex | KEEP | KEEP | 7.233 s | 0 |
+
+The original handoff listed the same next step for a pending request and an active worker. In v1.2.1 the next step for a confirmed worker is to monitor it. The prompt also distinguishes a known worker from an unknown request. We repeated **only** the active case with Claude Code, using the same Sonnet alias. It returned WAIT in 4.920 s and the controller blocked the duplicate. One targeted retest cannot establish reliability or time savings.
+
+To reproduce the sequence, reserve the fictional attempt in the [guide](../README.md). Use the same attempt ID throughout. Record an active observation, consult Claude, record a partial observation, consult Antigravity, reconcile the verified result with a different evidence label, then consult Codex. Use the latest version for each step. After each consultation, try a guarded call whose only effect is incrementing a local counter. Keep any unexpected results. Use the same labels, client versions and settings for later comparisons. The consultations are optional and can use quota.
