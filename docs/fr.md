@@ -4,6 +4,12 @@
 
 Dix compétences pour vérifier une affirmation à partir de notes anonymisées. Chaque compétence tient dans un fichier Markdown. Vous pouvez lire ses instructions et les essayer sur un exemple fictif avant toute installation.
 
+**[Vérifier une version](https://81haroona.github.io/nomvex-skills/#fr/release)** · [Choisir les tâches réalisables](https://81haroona.github.io/nomvex-skills/#fr/plan) · [Parcourir 10 compétences et 43 exemples](https://81haroona.github.io/nomvex-skills/#fr/skills)
+
+Les deux outils fonctionnent dans le navigateur, sans compte ni installation. Remplacez l’ouverture du menu sur mobile par un téléchargement réussi et observez le verdict. [Que se passe-t-il si le premier essai échoue et le deuxième réussit ?](https://81haroona.github.io/nomvex-skills/#fr/release/live,pass,retry)
+
+Si une compétence vous a aidé à repérer une erreur, ajoutez une étoile au dépôt pour le retrouver ou [proposez un exemple](../CONTRIBUTING.md).
+
 ## Vérifier une mise en production
 
 Ouvrez [la fiche de vérification](../skills/nomvex-release-verdict/SKILL.md) et soumettez ce cas à votre assistant.
