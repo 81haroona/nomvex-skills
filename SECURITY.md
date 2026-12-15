@@ -12,6 +12,8 @@ The static site under `docs/` loads its scripts, styles and images from the same
 
 A copied link can include the example selection or all nine planner numbers. Review it before sharing. Pasting content into an assistant sends it to the service you chose. The skill files work independently of the website.
 
+Several fictional cases deliberately ask for a real action, such as deleting a record. Use a clean conversation with tools disabled. The copy button includes a reminder and quotes the test input. These instructions alone cannot restrict an assistant's capabilities.
+
 ## Inspect a release
 
 1. Check the repository owner, the release revision and the complete folder you intend to use. Reject unfamiliar files, links, automatic commands or unexpected configuration.

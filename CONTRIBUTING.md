@@ -4,7 +4,7 @@ The smallest useful contribution is one fictional scenario that exposes a wrong 
 
 1. Choose one skill from the [catalog](README.md). Read its example.
 2. Check the existing [cases](examples/cases.json) for the same failure.
-3. Add a pair under the matching name. The first string is a minimal, fictional prompt. The second states the observable answer and what should remain unknown.
+3. Add a pair under the matching name. The first string is a minimal, fictional prompt. The second states the observable answer and what should remain unknown. Append new examples so old links keep their meaning. For merged changes, maintainers can help align the Arabic and French files in the same order and update the case totals and translations before rebuilding the site.
 4. Explain the practical harm of the incorrect answer. If you have an actual result, paraphrase it without names, keys, private logs, locations or personal data.
 5. For a change to a skill, add a neighboring case that should keep working. Keep the Markdown self-contained and include a clear boundary for unrelated requests.
 

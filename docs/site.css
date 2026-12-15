@@ -147,3 +147,16 @@ dialog::backdrop{background:#15263487}
 }
 @media(max-width:360px){.github svg{display:none}.brand img{width:26px;height:26px}.bar .brand{font-size:14px}.github,#lang{padding-inline:6px;font-size:12px}#lang{max-width:76px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.guide{max-width:855px}
+.guide .intro h1{font-size:clamp(28px,5vw,47px)}
+.guide nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:start;padding:0 0 24px}
+.guide section{scroll-margin-block:22px;margin-top:30px}
+.guide section h2{color:var(--ink);font-size:23px;margin-bottom:12px}
+.guide article{padding:20px 24px;margin-bottom:14px;background:white;border-radius:16px;border:1px solid var(--border);overflow-wrap:anywhere}
+.guide article p{line-height:1.75}
+.guide details{margin-block:12px;border:0;padding:0}
+.guide summary,.guide details p{color:var(--green)}
+.guide details p{margin-block:4px 12px}
+.guide article a{display:inline-block;padding-block:6px}
+@media(max-width:525px){.guide article{padding:14px}.guide nav{font-size:14px}.guide section h2{font-size:20px}.bar .links{font-size:14px;gap:8px}}

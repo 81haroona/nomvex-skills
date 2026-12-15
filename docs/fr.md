@@ -1,6 +1,6 @@
 # Compétences NOMVEX
 
-[English](../README.md) · [العربية](ar.md)
+[English](../README.md) · [العربية](ar.md) · [Lire les 43 cas et leurs résultats attendus en français](https://81haroona.github.io/nomvex-skills/examples-fr.html)
 
 Dix compétences pour vérifier une affirmation à partir de notes anonymisées. Chaque compétence tient dans un fichier Markdown. Vous pouvez lire ses instructions et les essayer sur un exemple fictif avant toute installation.
 
