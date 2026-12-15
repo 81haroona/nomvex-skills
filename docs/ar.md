@@ -1,6 +1,6 @@
 # مهارات NOMVEX
 
-[English](../README.md) · [Français](fr.md)
+[English](../README.md) · [Français](fr.md) · [اقرأ الأمثلة الـ٤٣ ونتائجها المتوقعة بالعربية](https://81haroona.github.io/nomvex-skills/examples-ar.html)
 
 تساعدك المهارات العشر على التحقق من ادعاء قبل اتخاذ قرار. كل مهارة ملف نصي واحد. استخدم أمثلة خالية من الأسماء وبيانات الدخول ومعلومات العملاء.
 

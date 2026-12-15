@@ -1,0 +1,52 @@
+{
+  "release-verdict": {
+    "en": "Release verdict",
+    "fr": "Vérifier une version",
+    "ar": "فحص الإصدار"
+  },
+  "repro-matrix": {
+    "en": "Reproduce a bug",
+    "fr": "Reproduire un bug",
+    "ar": "عزل سبب العطل"
+  },
+  "review-handoff": {
+    "en": "Review a handoff",
+    "fr": "Vérifier une passation",
+    "ar": "مراجعة التسليم"
+  },
+  "sprint-budget": {
+    "en": "Sprint budget",
+    "fr": "Planifier un sprint",
+    "ar": "تخطيط وقت الفريق"
+  },
+  "constraint-pick": {
+    "en": "Choose under constraints",
+    "fr": "Choisir sous contraintes",
+    "ar": "المفاضلة بين الخيارات"
+  },
+  "source-check": {
+    "en": "Check sources",
+    "fr": "Recouper les sources",
+    "ar": "تدقيق المصادر"
+  },
+  "meaning-check": {
+    "en": "Check a translation",
+    "fr": "Vérifier une traduction",
+    "ar": "تدقيق الترجمة"
+  },
+  "project-brief": {
+    "en": "Project brief",
+    "fr": "Note de cadrage",
+    "ar": "موجز المشروع"
+  },
+  "content-test": {
+    "en": "Content experiment",
+    "fr": "Tester un contenu",
+    "ar": "اختبار المحتوى"
+  },
+  "volley-review": {
+    "en": "Volleyball review",
+    "fr": "Analyser la réception",
+    "ar": "تحليل استقبال الإرسال"
+  }
+}

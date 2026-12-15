@@ -2,7 +2,7 @@
 
 # NOMVEX Skills
 
-[العربية](docs/ar.md) · [Français](docs/fr.md) · [Try a case](examples/cases.json) · [Safety](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+[العربية](docs/ar.md) · [Français](docs/fr.md) · [43 worked examples](https://81haroona.github.io/nomvex-skills/examples-en.html) · [Safety](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
 **A deployment passed. Can a customer actually download the receipt?**
 
