@@ -7,6 +7,7 @@ import re
 import sys
 
 from check import DENY, need, read_json
+from share_pages import entry_pages
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +134,8 @@ def build():
              for host in ("claude", "antigravity")), "inconsistent release versions")
     data = json.dumps(result, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     files = {f"examples-{lang}.html": example_index(lang, result) for lang in LANGS}
+    template = (OUT / "index.html").read_text(encoding="utf-8")
+    files.update(entry_pages(template, result, BASE, REPO))
     urls = "".join(f"  <url><loc>{BASE}{page}</loc></url>\n" for page in ["", *files])
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

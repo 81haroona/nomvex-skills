@@ -4,7 +4,7 @@
 
 **L’attente a expiré. Le seul reçu concerne une version antérieure. Faut-il relancer l’export ?**
 
-[Essayez de reprendre la tâche](https://81haroona.github.io/nomvex-skills/#fr/resume) et modifiez le statut de l’export. Voyez quels contrôles restent valables et quelle preuve demander avant de relancer le travail. Pour comparer deux réponses, ouvrez deux conversations vierges, outils désactivés. Copiez le cas seul dans la première et le cas avec les consignes dans la seconde.
+[Essayez de reprendre la tâche](https://81haroona.github.io/nomvex-skills/resume-fr.html) et modifiez le statut de l’export. Voyez quels contrôles restent valables et quelle preuve demander avant de relancer le travail. Pour comparer deux réponses, ouvrez deux conversations vierges, outils désactivés. Copiez le cas seul dans la première et le cas avec les consignes dans la seconde.
 
 [Vérifier une version](https://81haroona.github.io/nomvex-skills/#fr/release) · [Choisir les tâches réalisables](https://81haroona.github.io/nomvex-skills/#fr/plan) · [Parcourir 17 compétences et 71 exemples](https://81haroona.github.io/nomvex-skills/#fr/skills)
 
@@ -27,6 +27,13 @@ Ouvrez [la fiche de vérification](../skills/nomvex-release-verdict/SKILL.md) et
 - **Livraison logicielle** — [Vérifier la version](../skills/nomvex-release-verdict/SKILL.md), [isoler un défaut](../skills/nomvex-repro-matrix/SKILL.md), [examiner une passation](../skills/nomvex-review-handoff/SKILL.md) ou [prévoir le temps de vérification](../skills/nomvex-sprint-budget/SKILL.md).
 - **Décisions et rédaction** — [Comparer des combinaisons](../skills/nomvex-constraint-pick/SKILL.md), [recouper les sources](../skills/nomvex-source-check/SKILL.md), [vérifier une traduction](../skills/nomvex-meaning-check/SKILL.md) ou [préparer une note de cadrage](../skills/nomvex-project-brief/SKILL.md).
 - **Sur le terrain** — [Comparer deux contenus](../skills/nomvex-content-test/SKILL.md) ou [analyser les échanges en réception au volley](../skills/nomvex-volley-review/SKILL.md).
+
+## Choisir un exercice
+
+- [Développement · Quel test reste à faire ?](https://81haroona.github.io/nomvex-skills/developers-fr.html)
+- [Fondateurs · Peut-on ajouter des filtres ?](https://81haroona.github.io/nomvex-skills/founders-fr.html)
+- [Création de contenu · Le modèle traduit fonctionne-t-il ?](https://81haroona.github.io/nomvex-skills/creators-fr.html)
+- [Entraînement · Un terrain. Qui joue quand ?](https://81haroona.github.io/nomvex-skills/coaches-fr.html)
 
 [Quatre fiches en anglais](../worksheets) proposent des exercices corrigés pour le développement, la création d’entreprise, la création de contenu et l’entraînement sportif.
 

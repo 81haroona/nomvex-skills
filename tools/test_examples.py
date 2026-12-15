@@ -64,7 +64,7 @@ class ExamplePages(unittest.TestCase):
             if not path.endswith(".html"):
                 continue
             names = ["site.css"]
-            if path == "index.html":
+            if not path.startswith("examples-"):
                 names.extend(["app.js", "engine.js", "catalog.js"])
             for name in names:
                 original = (ROOT / "docs" / name).read_bytes()
@@ -74,4 +74,4 @@ class ExamplePages(unittest.TestCase):
     def test_sitemap(self):
         urls = ElementTree.fromstring(self.files["sitemap.xml"]).findall(".//{*}loc")
         self.assertCountEqual([node.text for node in urls],
-                              [BASE] + [BASE + f"examples-{lang}.html" for lang in LANGS])
+                              [BASE] + [BASE + p for p in self.files if p.endswith(".html") and p != "index.html"])
