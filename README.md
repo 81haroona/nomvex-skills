@@ -58,6 +58,14 @@ python3 -B tools/verdict.py --warn-only < examples/release.json
 
 ## Install only what you need
 
+Already use the [skills CLI](https://skills.sh/docs/cli)? List the ten skills without installing them. This runs the external CLI and fetches the public repository. Set `DISABLE_TELEMETRY=1` in your environment to opt out of CLI telemetry.
+
+```sh
+npx skills@1.11.0 add 81haroona/nomvex-skills --list
+```
+
+To select one skill, replace `--list` with `--skill nomvex-meaning-check` and review the proposed destinations. Pick only one installation method.
+
 For a project-scoped manual install, inspect the chosen release, then copy one folder from `skills/` into the location below. Keep its folder name. If that path already exists, compare versions before replacing anything.
 
 | Client | Example destination |
