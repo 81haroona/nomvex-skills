@@ -24,6 +24,8 @@ Treat unmatched braces, escape sequences, embedded markup, numbered or positiona
 
 Return a compact table per locale with reference count, actual count, difference and action. Offer a corrected draft only if token placement is clear. Preserve the surrounding translation and punctuation. Repeat the count on the proposed draft. Separate field agreement from meaning, encoding, working links and runtime rendering. For any proposed validation, use a preview with made-up values, not a live list.
 
+If a meaning check is requested too, test the condition and the certainty independently, including in the correction. Approval may be necessary while delivery remains uncertain even after approval. Use an explicit conditional or possibility marker in that case. A future-tense statement of ability can still overstate the promise.
+
 ## Example
 
 The original uses {team} twice and {day} once. The translated version uses {day} and {team} once each. Reordering is harmless, but one reference to the team is missing. Identify the affected clause before placing a second copy.

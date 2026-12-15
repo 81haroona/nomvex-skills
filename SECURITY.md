@@ -6,6 +6,12 @@ The distributed folders under `skills/` contain one Markdown file each. Their he
 
 The instructions ask for sanitized excerpts and a response in chat. An instruction file cannot enforce permissions. Your assistant may have tools, additional instructions, retention settings or network access of its own. Start in a project with no credentials, disable unneeded tools and review what will be sent to your model provider. Do not paste raw logs, personal data or confidential source material.
 
+## Optional local controller
+
+[NOMVEX Memory](memory/README.md) runs separately from the skill folders and plugin manifests. Protect the local journal as unencrypted data. Use fictional labels for testing. Review the checkout, client executables and permissions before running code. A trusted operator controls the clock, evidence, writer identity and database. Do not grant untrusted code access to the ledger. An optional local hook checks staged filenames and hashes and can restrict managed commits. No hook installs on clone or plugin installation.
+
+Only an explicit `consult --share` in the Memory CLI requests provider advice. Review the selected fields first. Account configuration may affect cost and retention. The relay rejects unexpected answers and never grants execution based on advice. Other commands, clients and external processes require their own controls. Do not attach journals to issues.
+
 ## Browser tools
 
 The static site under `docs/` loads its scripts, styles and images from the same origin. GitHub serves these requests. Calculations run locally. The app does not upload pasted JSON, store it in browser storage or include it in a share link. Only use fictional or sanitized records. Reports, downloads and clipboard contents may include your data.

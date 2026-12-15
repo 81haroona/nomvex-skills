@@ -51,3 +51,13 @@ Give the assistant the chosen skill and only the input, with tools disabled. Kee
 The JSON cases are a human evaluation set. The Python tests check code and package constraints. They do not grade every model response. Review contributed code and instructions before running them. Never attach a public contribution to a privileged runner.
 
 Contributions must be yours to share under the [project license](LICENSE).
+
+## Check the optional controller offline
+
+Use a trusted checkout. The tests use temporary journals and simulated provider replies. No provider account is required.
+
+```sh
+python -B -m unittest discover -s tools
+python -B -m unittest discover -s memory/benchmark
+python -B -m memory demo
+```

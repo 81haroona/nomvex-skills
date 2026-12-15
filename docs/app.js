@@ -171,7 +171,8 @@
     $("footer").replaceChildren(
       div("footnote",para(t("Useful? Star NOMVEX on GitHub to find it again.","Utile ? Ajoutez une étoile sur GitHub pour retrouver NOMVEX.","استفدت؟ عطِ NOMVEX نجمة على GitHub عشان ترجع له بسهولة.")),
         out(t("Contribute a test case →","Proposer un cas →","شارك بحالة اختبار ←"),repo+"/blob/main/CONTRIBUTING.md")),
-      div("links",el("a",{href:"examples-"+lang+".html"},t("All "+count+" examples","Les "+count+" cas","كل الأمثلة الـ"+number(count))),out("GitHub",repo),out(t("Safety","Sécurité","الأمان"),repo+"/blob/main/SECURITY.md"),
+      div("links",el("a",{href:"memory.html#"+lang},"NOMVEX Memory"),
+        el("a",{href:"examples-"+lang+".html"},t("All "+count+" examples","Les "+count+" cas","كل الأمثلة الـ"+number(count))),out("GitHub",repo),out(t("Safety","Sécurité","الأمان"),repo+"/blob/main/SECURITY.md"),
         out("Apache 2.0",repo+"/blob/main/LICENSE")));
   }
   $("lang").addEventListener("change",()=>{lang=$("lang").value; syncAddress();render();});
@@ -300,7 +301,13 @@
         div("checkpoint",el("strong",{},t("Team & time","Équipe et temps","الفريق والوقت")),para(next)),
         div("actions",button(t("Copy handoff","Copier la reprise","نسخ ملخّص التسليم"),()=>copy(report)),shareButton()));
     }
-    $("view").append(intro,div("bench transfer",input,outbox),compare("session-resume",question),worksheets());
+    $("view").append(intro,div("bench transfer",input,outbox),compare("session-resume",question),
+      el("a",{cls:"memory-link",href:"memory.html#"+lang},
+        el("strong",{},"NOMVEX Memory"),
+        el("span",{},t("One interrupted job. Can you make all seven decisions?",
+            "Une tâche interrompue. Saurez-vous prendre les sept décisions ?",
+            "مهمة انقطعت. تقدر تختار القرار الصح في سبع حالات؟")),
+        el("b",{},t("Try the challenge →","Relever le défi →","جرّب التحدّي ←"))),worksheets());
     update();
   }
 

@@ -64,7 +64,9 @@ class ExamplePages(unittest.TestCase):
             if not path.endswith(".html"):
                 continue
             names = ["site.css"]
-            if not path.startswith("examples-"):
+            if path == "memory.html":
+                names = ["memory.css", "memory.js"]
+            elif not path.startswith("examples-"):
                 names.extend(["app.js", "engine.js", "catalog.js"])
             for name in names:
                 original = (ROOT / "docs" / name).read_bytes()
